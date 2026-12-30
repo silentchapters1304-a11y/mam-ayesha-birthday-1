@@ -1,0 +1,566 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Special Day | Mam Ayesha</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Outfit:wght@300;400;600;800&display=swap');
+
+:root {
+    --pink: #ff6ec7;
+    --purple: #b388ff;
+    --gold: #ffd98a;
+    --white: #fff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    background: #080014;
+    color: white;
+    font-family: 'Outfit', sans-serif;
+}
+
+/* Animated background */
+
+.background {
+    position: fixed;
+    inset: 0;
+    z-index: -3;
+    background:
+        radial-gradient(ellipse at 20% 20%, #41115f 0%, transparent 45%),
+        radial-gradient(ellipse at 80% 80%, #20105b 0%, transparent 45%),
+        linear-gradient(135deg, #05000d, #100021, #080014);
+    background-size: 200% 200%;
+    animation: galaxy 12s ease infinite alternate;
+}
+
+@keyframes galaxy {
+    from { background-position: 0% 0%; }
+    to { background-position: 100% 100%; }
+}
+
+.stars {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background-image:
+      radial-gradient(2px 2px at 20% 30%, white 90%, transparent),
+      radial-gradient(1px 1px at 70% 60%, white 90%, transparent),
+      radial-gradient(2px 2px at 40% 80%, #ffb9f7 90%, transparent),
+      radial-gradient(1px 1px at 85% 15%, white 90%, transparent),
+      radial-gradient(2px 2px at 15% 75%, #d8baff 90%, transparent);
+    background-size: 180px 180px;
+    animation: starsMove 30s linear infinite;
+}
+
+@keyframes starsMove {
+    from { transform: translateY(0); }
+    to { transform: translateY(-180px); }
+}
+
+.orb {
+    position: fixed;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    filter: blur(90px);
+    opacity: .28;
+    z-index: -1;
+    animation: float 10s ease-in-out infinite alternate;
+}
+
+.orb.one {
+    background: #ff35c8;
+    top: 5%;
+    left: -100px;
+}
+
+.orb.two {
+    background: #653bff;
+    bottom: 0;
+    right: -100px;
+    animation-delay: 3s;
+}
+
+@keyframes float {
+    to { transform: translate(120px, 80px) scale(1.3); }
+}
+
+/* Main card */
+
+.container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 18px;
+}
+
+.card {
+    width: 100%;
+    max-width: 750px;
+    padding: 45px 30px;
+    text-align: center;
+    border: 1px solid rgba(255,255,255,.15);
+    border-radius: 30px;
+    background: rgba(255,255,255,.045);
+    backdrop-filter: blur(18px);
+    box-shadow:
+        0 0 40px rgba(180,70,255,.12),
+        inset 0 0 30px rgba(255,255,255,.025);
+    animation: appear 1.5s ease;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.tag {
+    color: #d4a9ff;
+    letter-spacing: 5px;
+    font-size: 12px;
+    text-transform: uppercase;
+    margin-bottom: 25px;
+}
+
+h1 {
+    font-size: clamp(35px, 8vw, 70px);
+    font-weight: 800;
+    line-height: 1.1;
+    background: linear-gradient(90deg, #fff, #ff8cde, #bba1ff, #fff);
+    background-size: 300%;
+    -webkit-background-clip: text;
+    color: transparent;
+    animation: shine 5s linear infinite;
+}
+
+@keyframes shine {
+    to { background-position: 300%; }
+}
+
+.script {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(35px, 7vw, 60px);
+    color: var(--gold);
+    margin-top: 15px;
+    text-shadow: 0 0 20px #ffbb5c55;
+}
+
+.message {
+    max-width: 530px;
+    margin: 25px auto;
+    color: #d8cde9;
+    line-height: 1.8;
+    font-size: 15px;
+}
+
+/* Countdown */
+
+.countdown {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 35px 0;
+}
+
+.time-box {
+    min-width: 95px;
+    padding: 20px 15px;
+    border: 1px solid #ffffff25;
+    border-radius: 18px;
+    background: linear-gradient(145deg, #ffffff12, #ffffff04);
+    box-shadow: 0 0 20px #b36bff15;
+    animation: pulse 3s infinite alternate;
+}
+
+@keyframes pulse {
+    to { box-shadow: 0 0 25px #d76bff35; }
+}
+
+.time-box span {
+    display: block;
+    font-size: 35px;
+    font-weight: 800;
+    color: #fff;
+}
+
+.time-box small {
+    color: #bba6d6;
+    letter-spacing: 2px;
+    font-size: 10px;
+}
+
+.status {
+    color: #f4c5ff;
+    font-size: 13px;
+    margin: 15px 0;
+}
+
+.sound-btn {
+    border: 1px solid #ff9fe5;
+    background: #ff6ec715;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: .3s;
+    font-family: inherit;
+}
+
+.sound-btn:hover {
+    background: #ff6ec740;
+    box-shadow: 0 0 20px #ff6ec755;
+    transform: scale(1.05);
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Birthday reveal */
+
+.birthday {
+    animation: reveal 2s ease forwards;
+}
+
+@keyframes reveal {
+    from { opacity: 0; transform: scale(.7); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.birthday h1 {
+    font-size: clamp(40px, 10vw, 90px);
+    animation: birthdayGlow 2s infinite alternate;
+}
+
+@keyframes birthdayGlow {
+    to {
+        filter: drop-shadow(0 0 25px #ff6ec7);
+    }
+}
+
+.cake {
+    font-size: 70px;
+    margin: 20px;
+    animation: bounce 1.5s infinite;
+}
+
+@keyframes bounce {
+    50% { transform: translateY(-15px); }
+}
+
+.wish {
+    font-size: 17px;
+    line-height: 2;
+    color: #f2dfff;
+    max-width: 550px;
+    margin: 20px auto;
+}
+
+.footer {
+    margin-top: 35px;
+    color: #8e7da8;
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+/* Confetti */
+
+.confetti {
+    position: fixed;
+    top: -20px;
+    width: 9px;
+    height: 14px;
+    z-index: 5;
+    animation: fall linear forwards;
+    pointer-events: none;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(900deg);
+        opacity: .1;
+    }
+}
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    font-size: 20px;
+    color: #ff80d5;
+    z-index: 1;
+    animation: heartFloat 8s linear forwards;
+    pointer-events: none;
+}
+
+@keyframes heartFloat {
+    to {
+        transform: translateY(-110vh) rotate(40deg);
+        opacity: 0;
+    }
+}
+
+@media(max-width: 480px) {
+    .card { padding: 35px 18px; }
+    .time-box { min-width: 65px; padding: 15px 10px; }
+    .time-box span { font-size: 26px; }
+    .countdown { gap: 8px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background"></div>
+<div class="stars"></div>
+<div class="orb one"></div>
+<div class="orb two"></div>
+
+<div class="container">
+    <main class="card" id="mainCard">
+
+        <div class="tag">A little surprise is waiting ✨</div>
+
+        <h1>A Special Day</h1>
+        <div class="script">For Mam Ayesha</div>
+
+        <p class="message">
+            Some people make the world brighter just by being in it.
+            Someone truly special deserves a moment filled with love,
+            happiness and beautiful surprises.
+        </p>
+
+        <div id="countdownSection">
+            <div class="countdown">
+                <div class="time-box">
+                    <span id="days">00</span>
+                    <small>DAYS</small>
+                </div>
+                <div class="time-box">
+                    <span id="hours">00</span>
+                    <small>HOURS</small>
+                </div>
+                <div class="time-box">
+                    <span id="minutes">00</span>
+                    <small>MINUTES</small>
+                </div>
+                <div class="time-box">
+                    <span id="seconds">00</span>
+                    <small>SECONDS</small>
+                </div>
+            </div>
+
+            <div class="status" id="status">
+                The surprise unlocks at midnight ✨
+            </div>
+
+            <button class="sound-btn" id="soundBtn">
+                🔊 Enable Countdown Sound
+            </button>
+        </div>
+
+        <section id="birthdaySection" class="hidden birthday">
+            <div class="cake">🎂</div>
+
+            <h1>Happy Birthday!</h1>
+            <div class="script">Dear Mam Ayesha 💖</div>
+
+            <p class="wish">
+                Wishing you a beautiful birthday filled with endless
+                happiness, peaceful moments and countless reasons to smile.
+
+                <br><br>
+
+                Thank you for being such a wonderful teacher.
+                Your kindness, guidance and dedication make a
+                difference that words can never fully express.
+
+                <br><br>
+
+                May your every day be filled with joy, success,
+                love and beautiful memories.
+
+                <br><br>
+
+                <strong>Happy Birthday, Mam! 🌸</strong>
+            </p>
+
+            <div class="cake">🎉 💐 🎁</div>
+        </section>
+
+        <div class="footer">
+            MADE WITH LOVE & RESPECT ✦
+        </div>
+
+    </main>
+</div>
+
+<script>
+/* Pakistan midnight: 1 January 2027 */
+
+const target = new Date("2027-01-01T00:00:00+05:00").getTime();
+
+const days = document.getElementById("days");
+const hours = document.getElementById("hours");
+const minutes = document.getElementById("minutes");
+const seconds = document.getElementById("seconds");
+
+const countdownSection = document.getElementById("countdownSection");
+const birthdaySection = document.getElementById("birthdaySection");
+const status = document.getElementById("status");
+const soundBtn = document.getElementById("soundBtn");
+
+let audioContext = null;
+let soundEnabled = false;
+let unlocked = false;
+let lastSecond = -1;
+
+/* Sound needs user interaction in modern browsers */
+
+soundBtn.addEventListener("click", async () => {
+    try {
+        audioContext = new (window.AudioContext ||
+                           window.webkitAudioContext)();
+
+        await audioContext.resume();
+
+        soundEnabled = true;
+        soundBtn.textContent = "🔊 Countdown Sound Enabled";
+
+        playTick();
+    } catch (e) {
+        soundBtn.textContent = "Sound unavailable in this browser";
+    }
+});
+
+function playTick() {
+    if (!soundEnabled || !audioContext) return;
+
+    const oscillator = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+
+    oscillator.type = "sine";
+    oscillator.frequency.value = 750;
+
+    gain.gain.setValueAtTime(0.07, audioContext.currentTime);
+    gain.gain.exponentialRampToValueAtTime(
+        0.001, audioContext.currentTime + 0.12
+    );
+
+    oscillator.connect(gain);
+    gain.connect(audioContext.destination);
+
+    oscillator.start();
+    oscillator.stop(audioContext.currentTime + 0.12);
+}
+
+function confettiBurst() {
+    for (let i = 0; i < 130; i++) {
+        const piece = document.createElement("div");
+        piece.className = "confetti";
+
+        piece.style.left = Math.random() * 100 + "vw";
+        piece.style.background =
+            ["#ff6ec7", "#ffd98a", "#b388ff",
+             "#6effd8", "#ffffff"][Math.floor(Math.random() * 5)];
+
+        piece.style.animationDuration =
+            (3 + Math.random() * 5) + "s";
+
+        piece.style.animationDelay = Math.random() * 2 + "s";
+
+        document.body.appendChild(piece);
+
+        setTimeout(() => piece.remove(), 10000);
+    }
+}
+
+function floatingHearts() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.textContent = ["💖", "💕", "✨", "💗", "🌸"][
+        Math.floor(Math.random() * 5)
+    ];
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (5 + Math.random() * 5) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 10000);
+}
+
+function unlockBirthday() {
+    if (unlocked) return;
+
+    unlocked = true;
+
+    countdownSection.classList.add("hidden");
+    birthdaySection.classList.remove("hidden");
+
+    document.querySelector(".tag").textContent =
+        "Today is your special day ✨";
+
+    document.querySelector(".message").textContent =
+        "A beautiful surprise, made especially for you!";
+
+    confettiBurst();
+    setInterval(confettiBurst, 7000);
+    setInterval(floatingHearts, 1000);
+}
+
+function updateCountdown() {
+    const now = Date.now();
+    const difference = target - now;
+
+    if (difference <= 0) {
+        days.textContent = "00";
+        hours.textContent = "00";
+        minutes.textContent = "00";
+        seconds.textContent = "00";
+
+        unlockBirthday();
+        return;
+    }
+
+    const d = Math.floor(difference / 86400000);
+    const h = Math.floor((difference % 86400000) / 3600000);
+    const m = Math.floor((difference % 3600000) / 60000);
+    const s = Math.floor((difference % 60000) / 1000);
+
+    days.textContent = String(d).padStart(2, "0");
+    hours.textContent = String(h).padStart(2, "0");
+    minutes.textContent = String(m).padStart(2, "0");
+    seconds.textContent = String(s).padStart(2, "0");
+
+    if (soundEnabled && s !== lastSecond) {
+        playTick();
+    }
+
+    lastSecond = s;
+
+    if (difference < 60000) {
+        status.textContent = "Almost time for the surprise! 💖";
+    } else {
+        status.textContent = "The surprise unlocks at midnight ✨";
+    }
+}
+
+updateCountdown();
+setInterval(updateCountdown, 200);
+</script>
+
+</body>
+</html>
